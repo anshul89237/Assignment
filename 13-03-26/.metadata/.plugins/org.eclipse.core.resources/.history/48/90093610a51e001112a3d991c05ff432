@@ -1,0 +1,5 @@
+package com.lpu.demo.dto;
+
+public class RequestMessageDto {
+
+}

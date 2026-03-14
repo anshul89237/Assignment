@@ -1,0 +1,6 @@
+spring.application.name=recharge-service
+
+spring.rabbitmq.host=localhost
+spring.rabbitmq.port=5672
+spring.rabbitmq.password=QW1@er2#
+spring.rabbitmq.username=anshul94122

@@ -1,0 +1,10 @@
+spring.application.name=config-server
+
+server.servlet.context-path=/configserver
+# same as request mapping create url for whole project
+
+spring.cloud.config.server.git.uri=https://github.com/anshul89237/cloud-config.git
+spring.cloud.config.server.git.username=anshul89237
+spring.cloud.config.server.git.password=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
+
+server.port=9999

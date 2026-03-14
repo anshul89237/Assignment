@@ -1,0 +1,35 @@
+package com.lpu.order_service.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.lpu.order_service.dto.Order;
+import com.lpu.order_service.service.OrderService;
+
+@RestController
+@RequestMapping("/orders")
+public class OrderController {
+	
+	private OrderService service;
+
+	public OrderController(OrderService service) {
+		this.service = service;
+	}
+	
+	@PostMapping
+	public Order saveOrder(@RequestBody Order order)
+	{
+		return service.createOrder(order);
+	}
+	
+	@GetMapping
+	public List<Order> findAll()
+	{
+		return service.findAll();
+	}	
+}

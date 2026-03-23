@@ -17,7 +17,13 @@ public class RechargeService {
 	
 	public String sendRequest(RequestMessageDto message)
 	{
-		rabbitTemplate.convertAndSend(RabbitConfig.QUEUE_NAME, message);
+		rabbitTemplate.convertAndSend(RabbitConfig.Exchange_Name, RabbitConfig.recharge_key, message);
 		return "Request sent to queue";
+	}
+	
+	public String sendPayment(String message)
+	{
+		rabbitTemplate.convertAndSend(RabbitConfig.Exchange_Name, RabbitConfig.payment_key, message);
+		return "Payment request sent to queue";
 	}
 }
